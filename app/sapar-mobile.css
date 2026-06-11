@@ -1,0 +1,255 @@
+:root {
+  --app-bg: #f5f4f1;
+  --r-lg: 24px;
+  --r-md: 18px;
+  --r-sm: 13px;
+  --shadow-card: 0 1px 2px rgba(20, 24, 32, 0.04),
+    0 8px 24px -12px rgba(20, 24, 32, 0.14);
+  --shadow-float: 0 2px 6px rgba(20, 24, 32, 0.06),
+    0 18px 40px -16px rgba(20, 24, 32, 0.22);
+}
+
+@media (max-width: 979px) {
+  body {
+    background: var(--app-bg);
+  }
+}
+
+.sap-app {
+  min-height: 100dvh;
+  background: var(--app-bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.sap-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sap-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.sap-btn:active {
+  transform: scale(0.975);
+}
+
+.sap-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--green-50);
+  color: var(--green-ink);
+  font-weight: 650;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sap-verified-tick {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seg {
+  position: relative;
+  display: flex;
+  background: var(--app-bg);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(20, 24, 32, 0.06),
+    0 4px 10px -4px rgba(20, 24, 32, 0.18);
+  transition: transform 0.28s cubic-bezier(0.4, 1.2, 0.4, 1), width 0.28s;
+}
+
+.seg-opt {
+  flex: 1;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.seg-opt.on {
+  color: var(--ink);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  height: 56px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.field + .field-sep {
+  height: 1px;
+  background: var(--border-2);
+  margin-left: 46px;
+}
+
+.field-ic {
+  width: 22px;
+  display: flex;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.field-lab {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.field-val {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.search-card-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.search-card-row > .field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field--compact {
+  height: 54px;
+  padding: 0 10px;
+  gap: 8px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+
+.field-body {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.field--compact .field-lab {
+  font-size: 10.5px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field--compact .field-val {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-val--sm {
+  font-size: 15px;
+}
+
+.field-stepper {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sap-card {
+  background: var(--card);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip.on {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: none;
+}
+
+.chip.on-green {
+  background: var(--green);
+  color: #fff;
+  box-shadow: none;
+}
+
+.kaspi-glyph {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--kaspi);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  font-family: var(--font-golos), "Golos Text", sans-serif;
+}
+
+@keyframes sapIn {
+  from {
+    transform: translateY(10px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-in {
+    animation: none;
+  }
+}
